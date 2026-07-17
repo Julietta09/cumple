@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cumpleaños del Grupo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#ffffff;
+    --navy-deep:#fbf6ec;
+    --mango:#e08a3e;
+    --coral:#e8695f;
+    --bougain:#d94f7d;
+    --cream:#3a3126;
+    --cream-dim:#8a7c66;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--navy-deep);
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(242,166,90,0.12), transparent 40%),
+      radial-gradient(circle at 85% 0%, rgba(217,79,125,0.10), transparent 45%);
+    color:var(--cream);
+    font-family:'Nunito Sans', sans-serif;
+    min-height:100vh;
+    padding-bottom:60px;
+  }
+  h1,h2{font-family:'Fraunces', serif;}
+
+  .bunting{
+    display:flex;
+    justify-content:center;
+    gap:4px;
+    padding-top:18px;
+    overflow:hidden;
+  }
+  .flag{
+    width:22px;height:30px;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    flex-shrink:0;
+  }
+  .flag:nth-child(6n+1){background:var(--mango);}
+  .flag:nth-child(6n+2){background:var(--coral);}
+  .flag:nth-child(6n+3){background:var(--bougain);}
+  .flag:nth-child(6n+4){background:#5aa896;}
+  .flag:nth-child(6n+5){background:var(--cream-dim);}
+  .flag:nth-child(6n+6){background:#7d9bd1;}
+
+  header{
+    text-align:center;
+    padding:20px 20px 30px;
+  }
+  header .eyebrow{
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    font-size:.72rem;
+    color:var(--mango);
+    font-weight:800;
+  }
+  header h1{
+    font-size:clamp(2.1rem, 5vw, 3.2rem);
+    margin:.3em 0 .15em;
+    font-weight:700;
+  }
+  header p{
+    color:var(--cream-dim);
+    max-width:520px;
+    margin:0 auto;
+    font-size:.98rem;
+  }
+
+  .wrap{
+    max-width:900px;
+    margin:0 auto;
+    padding:0 20px;
+  }
+
+  .next-card{
+    background:linear-gradient(135deg, var(--bougain), var(--coral));
+    border-radius:18px;
+    padding:22px 26px;
+    margin:26px 0;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    flex-wrap:wrap;
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+    color:#fff;
+  }
+  .next-card .label{
+    font-size:.72rem;
+    text-transform:uppercase;
+    letter-spacing:.14em;
+    font-weight:800;
+    opacity:.85;
+  }
+  .next-card .name{
+    font-family:'Fraunces', serif;
+    font-size:1.5rem;
+    margin-top:4px;
+  }
+  .next-card .when{
+    font-size:1rem;
+    font-weight:700;
+    background:rgba(0,0,0,0.18);
+    padding:8px 16px;
+    border-radius:100px;
+  }
+
+  .month-block{margin-bottom:26px;}
+  .month-title{
+    font-size:.78rem;
+    text-transform:uppercase;
+    letter-spacing:.16em;
+    font-weight:800;
+    color:var(--mango);
+    border-bottom:1px solid rgba(58,49,38,0.12);
+    padding-bottom:8px;
+    margin-bottom:10px;
+  }
+  .member{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:12px 14px;
+    border-radius:12px;
+    background:#ffffff;
+    border:1px solid rgba(58,49,38,0.08);
+    margin-bottom:8px;
+  }
+  .member .day{
+    font-family:'Fraunces', serif;
+    font-size:1.3rem;
+    color:var(--bougain);
+    width:42px;
+    text-align:center;
+    flex-shrink:0;
+  }
+  .member .info{flex:1;min-width:0;}
+  .member .info .nm{font-weight:700;font-size:.98rem;}
+  .member .info .ed{font-size:.8rem;color:var(--cream-dim);}
+  .member .today-badge{
+    background:var(--mango);
+    color:#ffffff;
+    font-size:.72rem;
+    font-weight:800;
+    padding:3px 10px;
+    border-radius:100px;
+    white-space:nowrap;
+  }
+
+  .status{
+    text-align:center;
+    color:var(--cream-dim);
+    font-size:.82rem;
+    margin-top:34px;
+  }
+</style>
+</head>
+<body>
+
+<div class="bunting" id="bunting"></div>
+
+<header>
+  <div class="eyebrow">Grupo Juvenil</div>
+  <h1>Cumpleaños</h1>
+  <p>Parroquia San Blas del Pozón-JOSEC.</p>
+</header>
+
+<div class="wrap">
+  <div id="nextCard"></div>
+  <div id="list"></div>
+  <div class="status">Parroquia San Blas</div>
+</div>
+
+<script>
+const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+
+const members = [
+  ["Alisson Del Carmen Perez Montalvo",16,"21 noviembre"],
+  ["Allan Alfonso Perez Montalvo",16,"21 noviembre"],
+  ["Ana Sofia Ceron Benavides",18,"23 febrero"],
+  ["Ariagna de los Angeles Tuviñez Ferrer",20,"06 marzo"],
+  ["Julieta Florez Cuadrado",21,"08 septiembre"],
+  ["Lucas Taborda Lara",18,"31 octubre"],
+  ["Luz Greylys Alvarez Anaya",27,"04 febrero"],
+  ["Mateo Arrieta Guzman",21,"10 noviembre"],
+  ["Mateo Garcia Batista",18,"26 junio"],
+  ["Melanys Diaz Martinez",17,"04 septiembre"],
+  ["Miguel Angel Rosario Romero",19,"31 agosto"],
+  ["Neylin Katiana Perez Montalvo",21,"01 julio"],
+  ["Tino Jose Perez Delgado",19,"31 octubre"],
+].map(([nombre, edad, fecha]) => {
+  const [diaStr, mesStr] = fecha.split(" ");
+  return { nombre, edad, mes: MESES.indexOf(mesStr) + 1, dia: Number(diaStr) };
+});
+
+function buildBunting(){
+  const el = document.getElementById('bunting');
+  for(let i=0;i<24;i++){
+    const f = document.createElement('div');
+    f.className='flag';
+    el.appendChild(f);
+  }
+}
+
+function daysUntil(mes, dia){
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  const year = today.getFullYear();
+  let target = new Date(year, mes-1, dia);
+  target.setHours(0,0,0,0);
+  if(target < today) target = new Date(year+1, mes-1, dia);
+  return Math.round((target - today)/(1000*60*60*24));
+}
+
+function isToday(mes,dia){
+  const t = new Date();
+  return (t.getMonth()+1)===mes && t.getDate()===dia;
+}
+
+function escapeHtml(str){
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+
+function render(){
+  const sorted = [...members].sort((a,b)=> daysUntil(a.mes,a.dia) - daysUntil(b.mes,b.dia));
+  const nextCard = document.getElementById('nextCard');
+  if(sorted.length){
+    const next = sorted[0];
+    const d = daysUntil(next.mes, next.dia);
+    const when = d===0 ? "¡Es hoy! 🎉" : (d===1 ? "Mañana" : "En " + d + " días");
+    nextCard.innerHTML = `
+      <div class="next-card">
+        <div>
+          <div class="label">Próximo cumpleaños</div>
+          <div class="name">${escapeHtml(next.nombre)}</div>
+        </div>
+        <div class="when">${when} · ${next.dia} de ${MESES[next.mes-1]}</div>
+      </div>`;
+  }
+
+  const currentMonth = new Date().getMonth()+1;
+  const listEl = document.getElementById('list');
+  listEl.innerHTML = "";
+
+  for(let offset=0; offset<12; offset++){
+    const mesNum = ((currentMonth-1+offset) % 12) + 1;
+    const inMonth = members.filter(m=>m.mes===mesNum).sort((a,b)=>a.dia-b.dia);
+    if(!inMonth.length) continue;
+
+    const block = document.createElement('div');
+    block.className = 'month-block';
+    const title = document.createElement('div');
+    title.className = 'month-title';
+    title.textContent = MESES[mesNum-1].charAt(0).toUpperCase()+MESES[mesNum-1].slice(1);
+    block.appendChild(title);
+
+    inMonth.forEach(m=>{
+      const row = document.createElement('div');
+      row.className = 'member';
+      const todayBadge = isToday(m.mes,m.dia) ? `<span class="today-badge">Hoy 🎂</span>` : "";
+      row.innerHTML = `
+        <div class="day">${String(m.dia).padStart(2,'0')}</div>
+        <div class="info">
+          <div class="nm">${escapeHtml(m.nombre)}</div>
+          <div class="ed">${m.edad} años</div>
+        </div>
+        ${todayBadge}
+      `;
+      block.appendChild(row);
+    });
+    listEl.appendChild(block);
+  }
+}
+
+buildBunting();
+render();
+</script>
+</body>
+</html>
